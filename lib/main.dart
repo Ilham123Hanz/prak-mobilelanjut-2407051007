@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-//import 'column_widget.dart';
-//import 'row_widget.dart';
-//import 'first_widget.dart';
-import 'form_widget.dart';
+import 'api_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,14 +11,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Praktikum Mobile Lanjut',
+      debugShowCheckedModeBanner: false,
+      title: 'Data & Backend',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
-        ),
+        primarySwatch: Colors.blue,
         useMaterial3: true,
       ),
-      home: const FormWidget(),
+      home: const ApiPage(),
     );
   }
 }
