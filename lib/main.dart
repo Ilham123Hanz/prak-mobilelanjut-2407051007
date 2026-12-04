@@ -1,12 +1,19 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-import 'providers/product_provider.dart';
-import 'views/product_list_view.dart';
+import 'providers/user_provider.dart';
+import 'views/user_view.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initializeDateFormatting('id_ID', null);
+
+  runApp(
+    const MyApp(),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,15 +22,18 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => ProductProvider(),
+      create: (_) => UserProvider(),
+
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Data & Backend',
+        title: 'Kuis 2 Mola',
+
         theme: ThemeData(
           primarySwatch: Colors.blue,
           useMaterial3: true,
         ),
-        home: const ProductListView(),
+
+        home: const UserView(),
       ),
     );
   }
