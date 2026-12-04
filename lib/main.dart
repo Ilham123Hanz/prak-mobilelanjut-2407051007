@@ -1,5 +1,9 @@
+
 import 'package:flutter/material.dart';
-import 'api_page.dart';
+import 'package:provider/provider.dart';
+
+import 'providers/product_provider.dart';
+import 'views/product_list_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,14 +14,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Data & Backend',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        useMaterial3: true,
+    return ChangeNotifierProvider(
+      create: (context) => ProductProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Data & Backend',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+          useMaterial3: true,
+        ),
+        home: const ProductListView(),
       ),
-      home: const ApiPage(),
     );
   }
 }
